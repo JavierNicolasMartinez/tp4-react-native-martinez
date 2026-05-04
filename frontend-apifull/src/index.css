@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ULTRA-SAFE RESET FOR TROUBLESHOOTING */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0c !important;
+  color: white !important;
+  font-family: sans-serif;
+  min-height: 100vh;
+}
+
+/* Ensure all inputs and textareas have visible white text on dark backgrounds */
+input, textarea, select {
+  color: white !important;
+  background-color: transparent;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Glassmorphism Input Style */
+.glass-input {
+  @apply w-full bg-white/5 border border-white/10 rounded-3xl outline-none focus:border-primary/50 focus:bg-white/[0.08] transition-all duration-300 text-white placeholder-white/20;
+}
+
+/* Ensure background always dark even if Tailwind fails */
+#root {
+  min-height: 100vh;
+  background-color: #0a0a0c;
+}
+
+/* Base Utility Classes */
+@layer components {
+  .btn-primary {
+    @apply px-8 py-3 bg-indigo-600 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-indigo-500 transition-all shadow-xl shadow-indigo-500/20 active:scale-95;
+  }
+}
+
+.container-premium {
+  @apply max-w-[1440px] mx-auto px-6 lg:px-12;
+}
+
+.css-test-active {
+  border-top: 4px solid #8b5cf6 !important;
+}

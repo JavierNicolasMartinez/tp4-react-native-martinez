@@ -1,0 +1,26 @@
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/db.js";
+
+export const UserModel = sequelize.define(
+  "usuario",
+  {
+    name: {
+      type: DataTypes.STRING(100),
+      allowNull: false,
+    },
+    email: {
+      type: DataTypes.STRING(100),
+      unique: true,
+      allowNull: false,
+    },
+    password: {
+      type: DataTypes.STRING(100),
+      allowNull: false,
+    },
+  },
+  {
+    timestamps: false,
+    createdAt: false,
+    updatedAt: false,
+  },
+);
