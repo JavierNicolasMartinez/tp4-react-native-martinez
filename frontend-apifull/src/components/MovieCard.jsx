@@ -49,6 +49,6 @@ const MovieCard = memo(({ movie, onSave, onReview }) => {
       </div>
     </div>
   );
-};
+});
 
 export default MovieCard;
